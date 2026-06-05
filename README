@@ -1,0 +1,16 @@
+# Sistema de Microservicios: Gestor de Alertas
+
+Arquitectura basada en microservicios utilizando Docker, RabbitMQ, Flask y SQLite.
+
+## Instrucciones de ejecución
+1. Asegúrate de tener Docker instalado y en ejecución.
+2. Abre una terminal en la carpeta raíz del proyecto.
+3. Ejecuta el siguiente comando para levantar todo el sistema:
+   docker-compose up --build
+
+## Acceso a servicios
+- API de alertas consumidas: http://localhost:5000/alertas
+- Dashboard de RabbitMQ: http://localhost:15672 (usuario: guest, contraseña: guest)
+
+## Almacenamiento
+Cada microservicio gestiona su propia persistencia. El consumidor almacena los eventos recibidos en un archivo alertas.db (SQLite) local.

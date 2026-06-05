@@ -1,0 +1,14 @@
+version: '3'
+services:
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    ports: ["5672:5672", "15672:15672"]
+  
+  consumidor:
+    build: ./consumidor_api
+    ports: ["5000:5000"]
+    depends_on: [rabbitmq]
+
+  productor:
+    build: ./productor
+    depends_on: [rabbitmq]
